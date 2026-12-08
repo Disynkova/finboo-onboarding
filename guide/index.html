@@ -145,6 +145,15 @@ figcaption .m{display:inline-block;width:12px;height:12px;border:2px solid #F9AD
 .codes span.only{background:var(--cream);box-shadow:inset 0 0 0 1px var(--beige)}
 .codes sup,.foot-note sup{font-size:.7em;margin-left:1px}
 .foot-note{font-size:13px;color:var(--gray);margin-top:-12px}
+.more{background:var(--card);border:1px solid var(--beige);border-radius:16px;overflow:hidden}
+.more summary{cursor:pointer;list-style:none;padding:18px 60px 18px 20px;position:relative;display:flex;flex-direction:column;gap:4px}
+.more summary::-webkit-details-marker{display:none}
+.more summary span{font:800 16.5px/1.35 var(--f-body);color:var(--ink)}
+.more summary small{font-size:13.5px;line-height:1.5;color:var(--gray)}
+.more summary::after{content:"+";position:absolute;right:20px;top:50%;margin-top:-13px;width:26px;height:26px;border-radius:50%;background:var(--beige);color:var(--ink);display:grid;place-items:center;font:700 16px/1 var(--f-body);transition:transform .2s,background .2s}
+.more[open] summary::after{transform:rotate(45deg);background:var(--gold);color:#fff}
+.more-body{padding:4px 20px 24px;display:flex;flex-direction:column;gap:22px;border-top:1px solid var(--line)}
+.more-body>p{max-width:68ch;padding-top:14px}
 .done p a{color:var(--gold);font-weight:700;text-decoration:none}
 .done p a:hover{text-decoration:underline}
 @media (max-width:640px){.cur-row{grid-template-columns:minmax(0,1fr);gap:10px}.cur-head{display:none}}
@@ -398,6 +407,31 @@ dialog button{position:fixed;top:calc(env(safe-area-inset-top,0px) + 14px);right
         </div></li>
       </ol>
       <div class="note"><p>Выплаты идут по вашему договору с Finboo, который выпускается под способ выплаты. Поэтому новый способ вывода может потребовать подписать новый договор.</p></div>
+      <details class="more" id="incubator">
+        <summary><span>Если вы получаете выплаты на счёт инкубатора</span><small>Например, через Twój StartUp в Польше. Раскройте, чтобы посмотреть, как добавить такой способ вывода.</small></summary>
+        <div class="more-body">
+          <p>Если вы работаете через бизнес-инкубатор, он выставляет счёт от своего имени, и выплата идёт на счёт инкубатора, а не на ваш личный. В этом случае добавьте счёт инкубатора как отдельный способ вывода.</p>
+          <ol class="steps">
+            <li class="step"><div>
+              <p>В окне выбора способа вывода нажмите <span class="ui">Incubator account</span> (счёт инкубатора).</p>
+              <figure><button class="shot" type="button"><img src="img/inc-1-method.webp" width="1600" height="849" alt="Окно выбора способа вывода, выделен пункт Incubator account" loading="lazy"></button></figure>
+            </div></li>
+            <li class="step"><div>
+              <p>Выберите свой инкубатор и проверьте реквизиты получателя. Затем укажите <b>валюту счёта инкубатора</b> и <b>IBAN</b>: оба берутся из счёта (инвойса), который выставляет вам инкубатор. Это счёт инкубатора, а не ваш личный. Нажмите <span class="ui">Save</span>.</p>
+              <figure><button class="shot" type="button"><img src="img/inc-2-form.webp" width="1600" height="849" alt="Форма Add incubator account: инкубатор, валюта счёта и IBAN из счёта инкубатора" loading="lazy"></button></figure>
+            </div></li>
+            <li class="step"><div>
+              <p>Способ вывода добавлен. Нажмите <span class="ui">Done</span>.</p>
+              <figure><button class="shot" type="button"><img src="img/inc-3-added.webp" width="1600" height="849" alt="Окно Withdrawal method added для счёта инкубатора" loading="lazy"></button></figure>
+            </div></li>
+            <li class="step"><div>
+              <p>Деньги на счёт инкубатора выводятся вручную с баланса, в разделе «Финансы». Выберите счёт инкубатора и введите сумму. Затем нажмите <span class="ui">Attach invoice (PDF)</span>, приложите счёт инкубатора, выставленный на Finboo Limited, и укажите его номер: он попадёт в назначение платежа.</p>
+              <figure><button class="shot" type="button"><img src="img/inc-4-withdraw.webp" width="1600" height="849" alt="Окно Withdraw funds: выбор счёта инкубатора, загрузка счёта и его номер" loading="lazy"></button></figure>
+              <div class="warn"><p><b>Проверьте перед выводом:</b> сумма в счёте инкубатора должна совпадать с суммой вывода, а IBAN в счёте — с тем, что сохранён в способе вывода. Счёт инкубатора нужно прикладывать при каждом выводе.</p></div>
+            </div></li>
+          </ol>
+        </div>
+      </details>
     </section>
 
     <section id="contract">
@@ -668,6 +702,31 @@ dialog button{position:fixed;top:calc(env(safe-area-inset-top,0px) + 14px);right
         </div></li>
       </ol>
       <div class="note"><p>Payouts run under your agreement with Finboo, which is issued for your payout method. That is why a new withdrawal method may require a new agreement to sign.</p></div>
+      <details class="more" id="en-incubator">
+        <summary><span>If your payouts go to an incubator account</span><small>For example, through Twój StartUp in Poland. Expand to see how to add this withdrawal method.</small></summary>
+        <div class="more-body">
+          <p>If you work through a business incubator, it invoices in its own name, and the payout goes to the incubator’s account, not to your personal one. In this case, add the incubator’s account as a separate withdrawal method.</p>
+          <ol class="steps">
+            <li class="step"><div>
+              <p>In the withdrawal method window, click <span class="ui">Incubator account</span>.</p>
+              <figure><button class="shot" type="button"><img src="img/inc-1-method.webp" width="1600" height="849" alt="Add withdrawal method window with Incubator account highlighted" loading="lazy"></button></figure>
+            </div></li>
+            <li class="step"><div>
+              <p>Choose your incubator and check the payee details. Then enter the <b>currency of the incubator account</b> and the <b>IBAN</b>: both come from the invoice the incubator issues to you. This is the incubator’s account, not your personal one. Click <span class="ui">Save</span>.</p>
+              <figure><button class="shot" type="button"><img src="img/inc-2-form.webp" width="1600" height="849" alt="Add incubator account form: incubator, account currency and IBAN from the incubator’s invoice" loading="lazy"></button></figure>
+            </div></li>
+            <li class="step"><div>
+              <p>The withdrawal method is added. Click <span class="ui">Done</span>.</p>
+              <figure><button class="shot" type="button"><img src="img/inc-3-added.webp" width="1600" height="849" alt="Withdrawal method added window for the incubator account" loading="lazy"></button></figure>
+            </div></li>
+            <li class="step"><div>
+              <p>Money is withdrawn to the incubator account manually from your balance, in the Finance section. Choose the incubator account and enter the amount. Then click <span class="ui">Attach invoice (PDF)</span>, attach the incubator’s invoice issued to Finboo Limited, and enter its number: it goes into the payment reference.</p>
+              <figure><button class="shot" type="button"><img src="img/inc-4-withdraw.webp" width="1600" height="849" alt="Withdraw funds window: incubator account, invoice upload and invoice number" loading="lazy"></button></figure>
+              <div class="warn"><p><b>Check before you withdraw:</b> the invoice total must equal the withdrawal amount, and the IBAN on the invoice must match the one saved in the withdrawal method. Attach the incubator’s invoice every time you withdraw.</p></div>
+            </div></li>
+          </ol>
+        </div>
+      </details>
     </section>
 
     <section id="en-contract">
@@ -849,7 +908,7 @@ dialog button{position:fixed;top:calc(env(safe-area-inset-top,0px) + 14px);right
   if(h==='#en'||h.indexOf('#en-')===0) start='en';
   else if(start==='ru'&&!/[?&]lang=ru/.test(location.search)&&h.length<2){try{if(localStorage.getItem('finboo-guide-lang')==='en') start='en';}catch(e){}}
   setLang(start,false);
-  if(h.length>1&&h!=='#en'){var t=document.getElementById(h.slice(1)); if(t) t.scrollIntoView();}
+  if(h.length>1&&h!=='#en'){var t=document.getElementById(h.slice(1)); if(t){if(t.tagName==='DETAILS')t.open=true; t.scrollIntoView();}}
 })();
 </script>
 </body>
